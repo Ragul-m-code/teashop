@@ -82,4 +82,4 @@ From then on, make changes in the online admin portal. Running `copy-to-turso` a
 - `npm test` runs the tests. `npm run build` recompiles `public/menu.css` after changing classes in `views/menu.html` or `public/menu.js`.
 - `docs/design.md` records what was agreed. `docs/design-reference` holds the original Stitch file.
 - Restart the menu after editing anything in `views` or `src`.
-- Fonts are in `public/fonts`. The security rules in `src/app.js` block files from other websites.
+- Fonts are in `public/fonts`. The security rules in `src/create-app.js` block files from other websites.
