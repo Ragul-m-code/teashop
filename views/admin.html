@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>Menu admin</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+
+<main id="gate" class="gate" hidden>
+  <img class="gate-logo" src="/logo" width="1280" height="256" alt="A &amp; V's Chennai 600077">
+  <form id="loginForm" class="gate-form" hidden>
+    <h1>Log in to edit the menu</h1>
+    <label class="field">Password
+      <input name="password" type="password" autocomplete="current-password" required>
+    </label>
+    <p class="form-error" role="alert"></p>
+    <button class="btn btn-main" type="submit">Log in</button>
+  </form>
+  <form id="setupForm" class="gate-form" hidden>
+    <h1>Choose your admin password</h1>
+    <p>You only do this once. Anyone with this password can change the menu.</p>
+    <label class="field">Setup code
+      <input name="code" autocomplete="off" required>
+      <small>Shown in the window where the menu server is running.</small>
+    </label>
+    <label class="field">New password
+      <input name="password" type="password" autocomplete="new-password" minlength="8" required>
+      <small>At least 8 characters.</small>
+    </label>
+    <label class="field">Type it again
+      <input name="repeat" type="password" autocomplete="new-password" required>
+    </label>
+    <p class="form-error" role="alert"></p>
+    <button class="btn btn-main" type="submit">Save password</button>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header class="topbar">
+    <img id="topLogo" class="topbar-logo" width="1280" height="256" alt="A &amp; V's Chennai 600077">
+    <div class="topbar-actions">
+      <a class="btn btn-onblack" href="/" target="_blank" rel="noopener">View menu</a>
+      <button id="logout" class="btn btn-onblack" type="button">Log out</button>
+    </div>
+  </header>
+  <nav class="tabs" aria-label="Admin sections">
+    <a href="#menu">Menu</a>
+    <a href="#shop">Offers and shop</a>
+    <a href="#qr">QR code</a>
+  </nav>
+
+  <p id="phoneNotice" class="notice" hidden>The Call Counter button uses a placeholder number, so nobody can reach you yet. <a href="#shop">Add the shop's number</a></p>
+
+  <main>
+    <section id="view-menu" class="view view-menu" hidden>
+      <div class="categories">
+        <h1 class="visually-hidden">Menu</h1>
+        <div id="categoryList" class="category-list"></div>
+        <button id="addCategory" class="btn" type="button">Add category</button>
+      </div>
+      <div id="itemsPanel" class="items-panel"></div>
+      <aside class="preview">
+        <h2>What customers see</h2>
+        <iframe id="preview" title="Menu preview"></iframe>
+      </aside>
+    </section>
+
+    <section id="view-shop" class="view view-shop" hidden>
+      <form id="offerForm" class="sheet">
+        <h1>Today's offers</h1>
+        <label class="check"><input name="offerEnabled" type="checkbox"> Show offers on the menu</label>
+        <label class="field">Heading
+          <input name="offerLabel" maxlength="30" required>
+        </label>
+        <p class="hint">The first offer shows in the red box. Customers tap the box to see them all.</p>
+        <div id="offerList" class="offer-list"></div>
+        <button id="addOffer" class="btn" type="button">Add another offer</button>
+        <p class="form-error" role="alert"></p>
+        <button class="btn btn-main" type="submit">Save offers</button>
+      </form>
+
+      <form id="shopForm" class="sheet">
+        <h1>Shop details</h1>
+        <label class="field">Shop name
+          <input name="shopName" maxlength="40" required>
+        </label>
+        <label class="field">Phone number for Call Counter
+          <input name="phone" type="tel" maxlength="20" autocomplete="off" required>
+        </label>
+        <div class="field-pair">
+          <label class="field">Opens at
+            <input name="openTime" type="time" required>
+          </label>
+          <label class="field">Closes at
+            <input name="closeTime" type="time" required>
+          </label>
+        </div>
+        <p class="hint">The menu shows OPEN NOW between these times and CLOSED the rest of the day.</p>
+        <p class="form-error" role="alert"></p>
+        <button class="btn btn-main" type="submit">Save shop details</button>
+      </form>
+
+      <section class="sheet">
+        <h1>Logo banner</h1>
+        <img id="logoPreview" class="logo-preview" width="1280" height="256" alt="Current logo banner">
+        <p class="hint">A wide picture works best, about five times as wide as it is tall. JPG, PNG or WebP under 3 MB.</p>
+        <p id="logoError" class="form-error" role="alert"></p>
+        <div class="row">
+          <label class="btn file-btn">Change logo<input id="logoFile" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <button id="logoReset" class="btn" type="button">Use the original logo</button>
+        </div>
+      </section>
+
+      <form id="passwordForm" class="sheet">
+        <h1>Admin password</h1>
+        <label class="field">Current password
+          <input name="current" type="password" autocomplete="current-password" required>
+        </label>
+        <label class="field">New password
+          <input name="password" type="password" autocomplete="new-password" minlength="8" required>
+          <small>At least 8 characters. Other devices will be logged out.</small>
+        </label>
+        <p class="form-error" role="alert"></p>
+        <button class="btn btn-main" type="submit">Change password</button>
+      </form>
+    </section>
+
+    <section id="view-qr" class="view view-qr" hidden>
+      <div class="table-card">
+        <img id="cardLogo" class="table-card-logo" width="1280" height="256" alt="">
+        <p class="table-card-title">Scan for our menu</p>
+        <img id="qrImage" class="table-card-qr" width="300" height="300" alt="QR code that opens the menu">
+        <p id="cardHours" class="table-card-hours"></p>
+      </div>
+      <div class="qr-controls">
+        <h1>QR code</h1>
+        <p>Phones that scan this code open <a id="qrLink" target="_blank" rel="noopener"></a></p>
+        <p id="qrWarning" class="notice notice-inline" hidden></p>
+        <div class="row">
+          <button id="printCard" class="btn btn-main" type="button">Print table card</button>
+          <a id="qrDownload" class="btn" href="/api/admin/qr.png" download="menu-qr-code.png">Download QR code</a>
+        </div>
+        <form id="urlForm">
+          <label class="field">Menu web address
+            <input name="publicUrl" type="url" placeholder="https://your-menu-address" maxlength="200">
+            <small>Fill this in once the menu is online. Leave it empty to detect the address automatically. Cards you already printed keep their old address.</small>
+          </label>
+          <p class="form-error" role="alert"></p>
+          <button class="btn" type="submit">Save address</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="loadError" class="gate" hidden>
+  <p>The admin portal could not reach the menu server. Check that it is running.</p>
+  <button id="retry" class="btn btn-main" type="button">Try again</button>
+</div>
+
+<dialog id="itemDialog" aria-labelledby="itemDialogTitle">
+  <form id="itemForm">
+    <h2 id="itemDialogTitle"></h2>
+    <label class="field">Name
+      <input name="name" maxlength="60" required>
+    </label>
+    <div class="field-pair">
+      <label class="field">Price in rupees
+        <input name="price" type="number" inputmode="numeric" min="0" max="99999" step="1" required>
+      </label>
+      <label class="field">Category
+        <select name="categoryId"></select>
+      </label>
+    </div>
+    <fieldset class="choice">
+      <legend>Food type</legend>
+      <label class="check"><input type="radio" name="veg" value="yes"> Veg</label>
+      <label class="check"><input type="radio" name="veg" value="no"> Non-veg</label>
+    </fieldset>
+    <label class="check"><input name="highlight" type="checkbox"> Highlight in the list</label>
+    <label class="check"><input name="soldOut" type="checkbox"> Sold out</label>
+    <label class="check"><input name="visible" type="checkbox"> Show on menu</label>
+    <p class="form-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button class="btn btn-main" type="submit">Save item</button>
+      <button class="btn" type="button" data-close>Cancel</button>
+      <button class="btn btn-danger" type="button" data-delete>Delete item</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="categoryDialog" aria-labelledby="categoryDialogTitle">
+  <form id="categoryForm">
+    <h2 id="categoryDialogTitle"></h2>
+    <label class="field">Name
+      <input name="name" maxlength="24" required>
+    </label>
+    <div class="photo-field">
+      <img id="photoPreview" alt="Photo for this category" hidden>
+      <div id="photoEmpty" class="photo-empty">No photo</div>
+      <div class="photo-actions">
+        <strong>Tile photo</strong>
+        <small>Upright photos fit best, with the food in the middle.</small>
+        <div class="row">
+          <label class="btn file-btn">Choose photo<input id="photoFile" class="visually-hidden" type="file" accept="image/*"></label>
+          <button id="photoRemove" class="btn" type="button">Remove</button>
+        </div>
+      </div>
+    </div>
+    <fieldset class="choice icon-choice">
+      <legend>Icon</legend>
+      <small class="hint">Shown beside the category's heading, and on the tile if there is no photo.</small>
+      <div id="iconChoices" class="icon-grid"></div>
+    </fieldset>
+    <label class="field">Heading above the items
+      <input name="title" maxlength="60" required>
+    </label>
+    <label class="field">Banner title
+      <input name="featureTitle" maxlength="60" required>
+    </label>
+    <label class="field">Banner description
+      <input name="featureDesc" maxlength="200">
+    </label>
+    <label class="check"><input name="visible" type="checkbox"> Show on menu</label>
+    <p class="form-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button class="btn btn-main" type="submit">Save category</button>
+      <button class="btn" type="button" data-close>Cancel</button>
+      <button class="btn btn-danger" type="button" data-delete>Delete category</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirmDialog" aria-labelledby="confirmTitle">
+  <form method="dialog">
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmText"></p>
+    <div class="dialog-actions">
+      <button class="btn" value="no">Keep it</button>
+      <button class="btn btn-danger" value="yes">Delete</button>
+    </div>
+  </form>
+</dialog>
+
+<p id="toast" class="toast" role="status" popover="manual"></p>
+<script type="module" src="/admin.js"></script>
+</body>
+</html>

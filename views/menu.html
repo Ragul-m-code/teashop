@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#120A06">
+<title>A &amp; V's Chennai 600077 Menu</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/menu.css">
+</head>
+<body class="bg-leatherDark min-h-screen text-charcoal antialiased selection:bg-dinerYellow selection:text-dinerBlue p-0 sm:py-4">
+<div class="max-w-md mx-auto bg-parchment relative flex flex-col min-h-screen shadow-2xl border-x-4 border-amber-950/70 overflow-hidden">
+
+<header class="relative bg-black border-b-2 border-charcoal">
+  <h1 class="bg-black border-b border-amber-900/50"><img id="logo" class="w-full h-auto" width="1280" height="256" alt=""></h1>
+  <div class="bg-dinerYellow px-3 py-1.5 flex items-center justify-between gap-2 text-dinerBlue whitespace-nowrap">
+    <div class="flex items-center gap-1.5 text-[13px]">
+      <span id="openDot" class="h-2.5 w-2.5 rounded-full"></span>
+      <span id="openText" class="tracking-wide font-extrabold"></span>
+      <span class="text-charcoal font-semibold border-l border-charcoal/40 pl-1.5 max-[379px]:hidden">ESTD. 2026</span>
+    </div>
+    <div class="flex items-center gap-1.5 font-heading font-bold text-base">
+      <span><span lang="ta">இது நம்ம</span> AREA !</span>
+      <span class="bg-dinerBlue text-white text-xs px-1.5 py-0.5 rounded font-mono">CH-77</span>
+    </div>
+  </div>
+</header>
+
+<main class="flex-1 p-3 sm:p-4 space-y-3 flex flex-col">
+  <button id="offer" type="button" class="offer block w-full text-left bg-dinerRed text-white px-3 py-2 shrink-0 active:translate-y-0.5">
+    <span class="flex items-center justify-between gap-2">
+      <span id="offerLabel" class="min-w-0 break-words bg-dinerYellow text-charcoal font-extrabold text-[11px] leading-tight px-2 py-1 rounded-full uppercase tracking-wide"></span>
+      <span id="offerPrice" class="bg-white text-dinerRed font-heading font-bold text-[15px] px-2 py-0.5 rounded leading-tight whitespace-nowrap shrink-0"></span>
+    </span>
+    <span class="block mt-1.5 px-1 text-sm leading-snug break-words">
+      <span id="offerText" class="font-extrabold uppercase"></span>
+      <span id="offerExtra" class="inline-block font-semibold"></span>
+    </span>
+    <span id="offerMore" class="block mt-1 px-1 text-[13px] font-bold underline underline-offset-2"></span>
+  </button>
+
+  <nav aria-label="Categories" class="bg-white sketch-border px-2 pt-2 shrink-0">
+    <p class="px-1 text-xs font-mono font-bold uppercase text-charcoal">Quick Category Switch</p>
+    <div id="pills" class="relative flex items-center gap-2 overflow-x-auto hide-scrollbar px-1 pt-2 pb-3"></div>
+  </nav>
+
+  <div class="perspective-stage shrink-0">
+    <div class="flip-card-inner" id="flipDeck">
+
+      <section class="flip-face flip-front p-3 flex flex-col overflow-hidden" id="frontFace" aria-labelledby="exploreTitle">
+        <div class="border-b-2 border-charcoal pb-2 flex items-center justify-between gap-2 whitespace-nowrap shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="text-lg leading-none font-bold font-heading text-charcoal">MENU CARD</span>
+            <span class="text-[11px] bg-dinerYellow text-dinerBlue font-extrabold px-1.5 py-0.5 rounded border border-charcoal">A&amp;V ORIGINAL</span>
+          </div>
+          <span class="text-xs font-mono font-bold text-stone-600 max-[359px]:hidden">CHENNAI - 77</span>
+        </div>
+        <div class="pt-2 shrink-0">
+          <h2 id="exploreTitle" class="font-heading text-base font-bold text-charcoal leading-none">EXPLORE MENU</h2>
+          <p class="text-[13px] text-stone-600 font-medium mt-1">Tap a category to flip to its items</p>
+        </div>
+        <div id="tiles" class="grid grid-cols-4 gap-2 max-[379px]:gap-1.5 flex-1 mt-2 items-stretch"></div>
+      </section>
+
+      <section class="flip-face flip-back p-3 flex flex-col overflow-hidden" id="backFace" aria-labelledby="sheetTitle">
+        <div class="border-b-2 border-charcoal pb-3 flex items-center justify-between gap-2 shrink-0">
+          <button id="backButton" type="button" class="tap-44 sketch-pill bg-stone-900 text-dinerYellow hover:bg-stone-800 text-sm font-heading font-bold px-3.5 h-9 flex items-center gap-2 active:translate-y-0.5">
+            <span aria-hidden="true">⟵</span>
+            <span class="uppercase">Back to All Tiles</span>
+          </button>
+          <span class="text-xs font-mono font-bold text-stone-600">CH-77</span>
+        </div>
+        <div class="flex-1 flex flex-col min-h-0 pt-2 page-turn-animation" id="page">
+          <div id="feature" class="bg-white border border-amber-300 rounded-lg p-2 mb-2 flex items-center gap-2.5 shrink-0">
+            <div class="w-10 h-10 flex items-center justify-center shrink-0" id="featureIcon"></div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-heading font-bold text-[15px] uppercase text-charcoal leading-tight break-words" id="featureTitle"></h3>
+              <p class="text-xs text-stone-600 mt-0.5 leading-snug line-clamp-2" id="featureDesc"></p>
+            </div>
+          </div>
+          <div class="flex items-baseline justify-between gap-2 border-b border-stone-300 pb-1 mb-1 shrink-0">
+            <h2 class="text-sm font-bold uppercase font-heading text-charcoal min-w-0 break-words" id="sheetTitle"></h2>
+            <span class="text-xs text-stone-600 font-semibold shrink-0" id="itemCount"></span>
+          </div>
+          <div class="flex-1 overflow-y-auto pr-1 catalog-scroll-area text-[15px] font-semibold" id="items" tabindex="0" role="region" aria-labelledby="sheetTitle"></div>
+          <div class="mt-2 pt-1.5 border-t border-stone-300 flex items-center justify-between gap-2 text-[11px] text-stone-600 font-semibold shrink-0">
+            <span class="max-[359px]:hidden">Freshly prepared upon order</span>
+            <span class="text-dinerBlue font-bold">100% Quality Guaranteed</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="bg-leatherDark border-t-2 border-charcoal px-3.5 py-3 text-white mt-auto shrink-0">
+  <div class="flex items-center justify-between gap-3">
+    <div class="min-w-0">
+      <p id="shopName" class="font-heading text-[15px] text-dinerYellow font-bold break-words"></p>
+      <p id="hours" class="text-xs text-stone-300"></p>
+    </div>
+    <a id="call" class="sketch-border bg-dinerYellow text-dinerBlue font-extrabold text-sm px-3.5 h-11 flex items-center gap-2 hover:bg-yellow-300 active:translate-y-0.5 shrink-0">
+      <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 2h4l2 5-2.5 1.6a11 11 0 0 0 4.9 4.9L13 11l5 2v4a1.5 1.5 0 0 1-1.6 1.5A15.5 15.5 0 0 1 1.5 3.6 1.5 1.5 0 0 1 3 2Z"></path></svg>
+      CALL COUNTER
+    </a>
+  </div>
+  <p class="text-xs text-stone-300 border-t border-stone-700 mt-2.5 pt-2">Foodies Welcome Here !!!</p>
+</footer>
+</div>
+
+<noscript><p class="p-4 text-white text-center">Turn on JavaScript in your browser to see the menu.</p></noscript>
+<script type="application/json" id="data">{{DATA}}</script>
+<script type="module" src="/menu.js"></script>
+</body>
+</html>

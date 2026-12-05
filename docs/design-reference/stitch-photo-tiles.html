@@ -1,0 +1,679 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>A &amp; V&#39;s Chennai 600077 - Cafe &amp; Diner Digital Menu Card</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link data-stitch-blocked-rel="preconnect" href="https://fonts.preconnect.com">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&amp;family=Oswald:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;1,400&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+<!-- Custom Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dinerYellow: '#FFBE00',
+            dinerBlue: '#0047BA',
+            parchment: '#FBF8F1',
+            parchmentDeep: '#EFE7DA',
+            charcoal: '#1A1816',
+            leather: '#27170E',
+            leatherDark: '#120A06',
+            goldAccent: '#C99700',
+            dinerRed: '#C5221F'
+          },
+          fontFamily: {
+            heading: ['Oswald', 'sans-serif'],
+            serifBadge: ['Cinzel', 'serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif'],
+            bookSerif: ['Playfair Display', 'serif'],
+            mono: ['Space Mono', 'monospace']
+          },
+          boxShadow: {
+            'card-sketch': '0 8px 0 #1A1816',
+            'button-sketch': '0 4px 0 #1A1816',
+            'gold': '0 2px 10px rgba(201, 151, 0, 0.3)'
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="base-typography">
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #120A06;
+      color: #1A1816;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.03em;
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Hand-drawn style tactile borders & paper parchment styling */
+    .sketch-border {
+      border: 2px solid #1A1816;
+      border-radius: 12px;
+      position: relative;
+    }
+    .sketch-pill {
+      border: 2px solid #1A1816;
+      border-radius: 9999px;
+      box-shadow: 0 3px 0 #1A1816;
+    }
+
+    .parchment-sheet {
+      background: radial-gradient(circle at 80% 20%, #FFFDF9 0%, #FAF3E8 65%, #F0E3CF 100%);
+    }
+
+    .menu-item-row:nth-child(even) {
+      background-color: rgba(254, 243, 199, 0.45);
+    }
+
+    /* Fixed-Bounds In-Place 3D Flip Container */
+    .perspective-stage {
+      perspective: 1400px;
+      height: 520px;
+      width: 100%;
+      position: relative;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.34, 1.25, 0.64, 1);
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+    }
+
+    /* When flipped, rotate 180deg */
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    /* Card switch micro-spin animation when switching categories on the back side */
+    @keyframes flipSway {
+      0% {
+        transform: rotateY(180deg) scale(1);
+      }
+      40% {
+        transform: rotateY(230deg) scale(0.96);
+      }
+      100% {
+        transform: rotateY(180deg) scale(1);
+      }
+    }
+
+    .flip-card-inner.flip-sway {
+      animation: flipSway 0.5s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+    }
+
+    /* CRITICAL FIX FOR BACKWARDS / MIRRORED TEXT:
+       Strict backface visibility and correct forward orientation for both faces */
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      background-color: #FFFFFF;
+      border-radius: 12px;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+    }
+
+    .flip-front {
+      z-index: 2;
+      transform: rotateY(0deg);
+      -webkit-transform: rotateY(0deg);
+    }
+
+    .flip-back {
+      z-index: 1;
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+
+    /* Internal Menu List Scrollbar */
+    .catalog-scroll-area::-webkit-scrollbar {
+      width: 4px;
+    }
+    .catalog-scroll-area::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.05);
+      border-radius: 4px;
+    }
+    .catalog-scroll-area::-webkit-scrollbar-thumb {
+      background: #C99700;
+      border-radius: 4px;
+    }
+
+    /* Category switch content page-turn/fade animation */
+    @keyframes pageSwapFade {
+      0% {
+        opacity: 0.15;
+        transform: translateY(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-turn-animation {
+      animation: pageSwapFade 0.25s cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+    }
+
+    /* Interactive category tile styling */
+    .category-card {
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+    .category-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 0 #1A1816;
+    }
+    .category-card:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #1A1816;
+    }
+
+    .category-pill-btn {
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .category-pill-btn.is-active {
+      background-color: #0047BA !important;
+      color: #ffffff !important;
+      border-color: #1A1816 !important;
+      box-shadow: 0 3px 0 #1A1816;
+      transform: translateY(-1px);
+    }
+
+    .gold-badge {
+      background: linear-gradient(135deg, #0d3882 0%, #0047BA 100%);
+      color: #FFF;
+      box-shadow: 0 2px 5px rgba(0, 71, 186, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-leatherDark min-h-[884px] text-charcoal antialiased selection:bg-dinerYellow selection:text-dinerBlue p-0 sm:py-4" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- BEGIN: MainContainer -->
+<div class="max-w-md mx-auto bg-parchment relative flex flex-col min-h-[884px] shadow-2xl border-x-4 border-amber-950/70 overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- 1. HEADER (Shop Name with Logo Banner) -->
+<header class="relative bg-black border-b-2 border-charcoal" data-purpose="shop-header">
+<!-- Authentic Banner with Logo -->
+<div class="w-full overflow-hidden relative border-b border-amber-900/50 bg-black">
+<img alt="A &amp; V&#39;s Chennai 600077 Cafe &amp; Diner Logo Banner" class="w-full h-auto object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWxpMWbEZUXHrKrVDX4TBjJFhFQavVF3fSKVrNXYl6aqyChwGEVwzoXC3pdsOpSYJEhOTHXkxfEpw_vzJWGKXwgForxEifGkSMKc_LVFiEq3vUvGlECOpZ1ub9oqz7MmZewzxyTKj3Pdu0dZz9QSrzcEYJ27K8B-Z8BhXyr77QfqSTN1mZ7SEb9WORcikU951_zqZvAjzMqjnOHjnH6mZzZBEPhjlAJO4B0y1fs58imOXDFea5lAzK">
+</div>
+<!-- ESTD & Slogan Ribbon -->
+<div class="bg-dinerYellow px-3 py-1.5 flex items-center justify-between text-xs font-bold text-dinerBlue tracking-tight border-b-2 border-charcoal">
+<div class="flex items-center space-x-1.5">
+<span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-600 animate-pulse"></span>
+<span class="uppercase tracking-wider font-extrabold text-[11px]">OPEN NOW</span>
+<span class="text-amber-900/50 font-normal">|</span>
+<span class="text-charcoal font-semibold text-[11px]">ESTD. 2026</span>
+</div>
+<div class="text-right flex items-center gap-1 font-heading text-sm">
+<span>இது நம்ம AREA !</span>
+<span class="bg-dinerBlue text-white text-[10px] px-1.5 py-0.5 rounded font-mono shadow-sm">CH-77</span>
+</div>
+</div>
+</header>
+<!-- CONTENT BODY -->
+<main class="flex-1 p-3 sm:p-4 space-y-3 flex flex-col">
+<!-- 2. SPECIAL OFFERS SECTION -->
+<section class="sketch-pill bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 text-white py-1.5 px-2.5 relative overflow-hidden shrink-0" data-purpose="special-offers-pill"><div class="absolute inset-0 pointer-events-none overflow-hidden z-10"><div class="shimmer-bar absolute top-0 bottom-0 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent"></div></div>
+<div class="flex items-center justify-between gap-1.5">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="bg-yellow-300 text-red-950 font-black text-[9px] px-1.5 py-0.5 rounded-full uppercase tracking-wider animate-bounce shadow-xs whitespace-nowrap shrink-0">
+              SPECIAL OFFERS ON TODAY
+            </span>
+<span class="text-[11px] font-black uppercase text-yellow-100 tracking-wide leading-tight truncate">
+              Momos + Peri Peri Fries + Cooler Combo
+            </span>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<div class="bg-white text-dinerRed font-heading font-bold text-[11px] px-1.5 py-0.5 rounded shadow leading-tight">
+              @ ₹149 ONLY
+            </div>
+<span class="text-[9px] text-yellow-200 font-bold whitespace-nowrap">+₹20 Cheese</span>
+</div>
+</div>
+</section>
+<!-- 3. QUICK CATEGORY SWITCHER BAR (Tapping ANY category flips the 3D card smoothly) -->
+<div class="bg-white sketch-border p-2 shadow-xs shrink-0" data-purpose="top-category-switcher">
+<div class="flex items-center justify-between mb-1.5 px-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-dinerBlue inline-block animate-pulse"></span>
+<span class="text-[10px] font-mono font-bold uppercase tracking-wider text-charcoal">Quick Category Switch:</span>
+</div>
+<span class="text-[9px] text-dinerBlue font-extrabold uppercase font-mono tracking-wider">Tap to 3D Flip ↻</span>
+</div>
+<div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar pb-0.5" id="pillsScrollContainer"><button class="category-pill-btn sketch-pill px-2 py-1 text-xs font-heading font-extrabold uppercase bg-white text-stone-800 border border-charcoal flex items-center gap-1.5 shrink-0" id="pill-tea" onclick="handlePillClick(&#39;tea&#39;)" type="button"><span class="w-4 h-4 rounded-full overflow-hidden inline-block border border-amber-900/30"><img src="https://lh3.googleusercontent.com/aida/ALJJyrACVjekNXmIacf0NE64n_65Zs88SSdHJ8uhZinjoMjjJuoXZWugqlogxdqhl3namouz9gFTEL03_hACR46WOpkkhi8qLJDq-LsvRmJ8_r16tRWq4PNO5DMZnRDu71i3mzqrAVTdo8NgoJkFzqPM8AL7S5h6FwkFCTWM9qyWwdk1-mDiM7wyJpsgtdnrZvXeLQGGjatYv6cDoltXBUk7F88WgfbmNcfm-FHF-ZwXah07" alt="Tea" class="w-full h-full object-cover"></span> Tea</button><button class="category-pill-btn sketch-pill px-2 py-1 text-xs font-heading font-extrabold uppercase bg-white text-stone-800 border border-charcoal flex items-center gap-1.5 shrink-0" id="pill-coffee" onclick="handlePillClick(&#39;coffee&#39;)" type="button"><span class="w-4 h-4 rounded-full overflow-hidden inline-block border border-amber-900/30"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCY1SHS0RWfxIIyPL6KmMwuS3yCKslgquoJDgIW79GLY62KAClgkuateTerVbpMcIrDELYahKXmcLwmujnfQ-ZUy3g09nZpI2pSlRdzBkuhAl-QUi9TzRRgGF4QHUQeBi5YWRCSyDZjivXF10DZpvvkHTDsledfDAeV44NZl7vbhU7h4mBEmk7uylJwBKYjbWk4lSBI9srYFXBWwWEFRPYAZwDSrwaw3FU95CWXgu8" alt="Coffee" class="w-full h-full object-cover"></span> Coffee</button><button class="category-pill-btn sketch-pill px-2 py-1 text-xs font-heading font-extrabold uppercase bg-white text-stone-800 border border-charcoal flex items-center gap-1.5 shrink-0" id="pill-juices" onclick="handlePillClick(&#39;juices&#39;)" type="button"><span class="w-4 h-4 rounded-full overflow-hidden inline-block border border-amber-900/30"><img src="https://lh3.googleusercontent.com/aida/ALJJyrD67TL7W1k6MuhHNreNciGZZeNtYaD2eN0iJMAcy6yzvrWKAcxAddl8v8m0iyjuw8WdktXHp65UNq08iExVfc-Rh_Spf8aQ04jy51bmlYXPeS3Td_PAQblhLD8zAo5X-g8lQTbdwEVkqRKc-i1mBv6BNLPhYwF-_o67SagiSAnCm8v1iEIKJFYojBVBPorksGrIb_XIV21OF_20ZPrvE8Wr86OK4q9JurI_LY-Lax9L" alt="Juices" class="w-full h-full object-cover"></span> Juices</button><button class="category-pill-btn sketch-pill px-2 py-1 text-xs font-heading font-extrabold uppercase bg-white text-stone-800 border border-charcoal flex items-center gap-1.5 shrink-0" id="pill-snacks" onclick="handlePillClick(&#39;snacks&#39;)" type="button"><span class="w-4 h-4 rounded-full overflow-hidden inline-block border border-amber-900/30"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCdklG7SboBOZrX2gV_azOoOhXpa5nNHGss7g4Kd-UsgYIx8liuQW_bDuxJKrBzxUSg5FgdKC7sb-Ww47hB5gYGiX47W81iCUzRZWbWYqQettNttJ8p1aNRTkqdaM9t70S6Iy0Oygy6AVcdSalDCrwiGb8rTYcYa_j0Ki_gep3g0EO38n52T5ujb9TF_yb7pP_AV4e6usms6LmzTOe3_GF5zBLFNev-asPLYiVg-o_V" alt="Snacks" class="w-full h-full object-cover"></span> Snacks</button><button class="category-pill-btn sketch-pill px-2 py-1 text-xs font-heading font-extrabold uppercase bg-white text-stone-800 border border-charcoal flex items-center gap-1.5 shrink-0" id="pill-mojitos" onclick="handlePillClick(&#39;mojitos&#39;)" type="button"><span class="w-4 h-4 rounded-full overflow-hidden inline-block border border-amber-900/30"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAFPM88o2KErGUnzK-qc85j1r3kyYsF7BviGv2xaGqmMaefRRgbGL97zfsmkcjrvfHGQOCflrZlgn4AmHSNUWHh2nSnoyPdd9UhEum_9EKKIk3Zsj_wo9Ymn2pYGJ1GB5pXk_jb9RX5aeG6ha16OkVWh5eMIOAxY8NDABGjM11RIbCTER9ZJjH9GjnKq_bcJLk7sZCHNCAvagIuzebpkGWyU0aItG-_WP8Ac5oFeCOV" alt="Mojitos" class="w-full h-full object-cover"></span> Mojitos</button><button class="category-pill-btn sketch-pill px-2 py-1 text-xs font-heading font-extrabold uppercase bg-white text-stone-800 border border-charcoal flex items-center gap-1.5 shrink-0" id="pill-shakes" onclick="handlePillClick(&#39;shakes&#39;)" type="button"><span class="w-4 h-4 rounded-full overflow-hidden inline-block border border-amber-900/30"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCKTo_4zk3njGcPRkNidKZYPsZgSaTdPmvzq5tmk8kUDHXpxgRfE3Kuz7a0PG3YnvPKU7EL_2jQx8LsEFG4qrxhNqHVPAbcIjiO530GMIx4f6_-JqRIyTqqmf4DWrsutUDZDpyJ1viHmBMUAiLo_20wYpUJY12st3IOihPiLejqjZcyl2cw_cFmS4DRSRgwcRfxca81jYrxQUG1sAr4pPR5KpQDJIrHRcEiwwZuk-40" alt="Shakes" class="w-full h-full object-cover"></span> Shakes</button><button class="category-pill-btn sketch-pill px-2 py-1 text-xs font-heading font-extrabold uppercase bg-white text-stone-800 border border-charcoal flex items-center gap-1.5 shrink-0" id="pill-momos" onclick="handlePillClick(&#39;momos&#39;)" type="button"><span class="w-4 h-4 rounded-full overflow-hidden inline-block border border-amber-900/30"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCNF49smBWzZ_l343FwAX1eXpJapwoG7G3NYuHKuwRUSEy0SWpZYO8c30kDMWQBusxjKLTofyC5IFZdnmOvlXtWD6Wg8KA6ZJbsMfgFzGyG58fucrYQDo_oW-J-nzQVvLCjBJufGlN9F2YIfU0vQMt51nc1tzCI20n9CFAE_CMpSDsP82HqSyT7bUac_6vy8vVZ3uIXkNVDnjoQewafsgT5nJgMc1fZ3ydROB2oY2pH" alt="Momos" class="w-full h-full object-cover"></span> Momos</button><button class="category-pill-btn sketch-pill px-2 py-1 text-xs font-heading font-extrabold uppercase bg-white text-stone-800 border border-charcoal flex items-center gap-1.5 shrink-0" id="pill-burgers" onclick="handlePillClick(&#39;burgers&#39;)" type="button"><span class="w-4 h-4 rounded-full overflow-hidden inline-block border border-amber-900/30"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBO2GPtBb1LGqY7EFTYhusNeBy1iCpiDHtyDsOctMRZVPbj7YfCX_pLLcqj6e2H-mXhVzdj2BSBIPhjbzxPZ6HLS9Gn--7OgUjXLkaqt4WlwuOKmevtC0zMwS7wWo-ESA0ww5c-NukPJ0k9E7mcl4tBJkt5GM6Rur-LKCWlQGbNQuRfhHfg99rvrFvfCgJPPKvRnVrRUYwkIGHtgz465aOi8cCwrlm891W6Ko72E_sE" alt="Burgers" class="w-full h-full object-cover"></span> Burgers</button></div>
+</div>
+<!-- 4. FIXED-BOUNDS IN-PLACE 3D FLIPPABLE MENU CARD STAGE -->
+<div class="perspective-stage shrink-0" data-purpose="3d-flip-deck" style="filter: drop-shadow(rgba(243, 146, 0, 0.22) 0px 4px 12px);">
+<div class="flip-card-inner" id="flipDeck">
+<!-- FRONT FACE: CATEGORY TILES GRID VIEW (Fully forward-facing, un-mirrored, max space utilization) -->
+<div class="flip-face flip-front sketch-border bg-white p-3 shadow-card-sketch flex flex-col justify-between overflow-hidden" data-purpose="menu-card-container" style="background: rgba(255, 255, 255, 0.45); backdrop-filter: blur(20px) saturate(180%); border: 1.5px solid rgba(255, 255, 255, 0.65); box-shadow: rgba(0, 0, 0, 0.12) 0px 10px 30px, rgba(255, 255, 255, 0.8) 0px 1px 2px inset, rgb(26, 24, 22) 0px 8px 0px;">
+<!-- Top Header Bar -->
+<div class="border-b-2 border-charcoal pb-1.5 flex items-center justify-between shrink-0 relative overflow-hidden">
+<div class="absolute inset-0 pointer-events-none overflow-hidden z-10">
+<div class="shimmer-bar absolute top-0 bottom-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent"></div>
+</div>
+<div class="flex items-center gap-1.5 relative z-20">
+<div class="relative flex items-center">
+<span class="text-base font-extrabold uppercase font-heading text-charcoal tracking-wider">
+              MENU CARD
+            </span>
+<div class="pointer-events-none absolute -top-4 left-3 flex gap-1 z-30">
+<svg class="w-5 h-6 overflow-visible" viewBox="0 0 20 24" fill="none">
+<path class="steam-line-1" d="M4 22 C3 16, 7 13, 5 7 C4 4, 6 2, 5 0" stroke="#C25E00" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.6"></path>
+<path class="steam-line-2" d="M10 22 C11 16, 8 12, 10 7 C11 4, 9 2, 10 0" stroke="#D97706" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"></path>
+<path class="steam-line-3" d="M16 22 C15 17, 18 13, 16 8 C15 5, 17 2, 16 0" stroke="#B45309" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.55"></path>
+</svg>
+</div>
+</div>
+<span class="text-[10px] bg-dinerYellow text-dinerBlue font-extrabold px-1.5 py-0.5 rounded border border-charcoal shadow-xs relative overflow-hidden">
+              A&amp;V ORIGINAL
+            </span>
+</div>
+<span class="text-[11px] font-mono font-bold text-stone-500 relative z-20">CHENNAI - 77</span>
+</div>
+<!-- Crisp Subheader -->
+<div class="py-1.5 flex items-center justify-between border-b border-dashed border-stone-200 shrink-0">
+<div>
+<h2 class="font-heading text-sm sm:text-base font-black uppercase tracking-tight text-charcoal leading-none">
+              EXPLORE MENU
+            </h2>
+<p class="text-[10px] text-stone-500 font-medium mt-0.5">
+              Tap any category card below to 3D flip into menu
+            </p>
+</div>
+<div class="flex items-center gap-1 text-[10px] font-extrabold text-dinerBlue bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200 shadow-xs">
+<span class="text-xs">🔄</span>
+<span class="uppercase tracking-tight">3D FLIP</span>
+</div>
+</div>
+<!-- 8 Category Grid Tiles - Generous, well-spaced, maximizing full vertical & horizontal space -->
+<div class="grid grid-cols-4 gap-2 flex-1 my-2 items-stretch"><button class="category-card sketch-border p-0 text-center flex flex-col justify-end group shadow-xs active:scale-95 transition-all relative overflow-hidden rounded-lg min-h-[175px] border-amber-950/70" onclick="flipToCategory(&#39;tea&#39;)" type="button"><img src="https://lh3.googleusercontent.com/aida/ALJJyrACVjekNXmIacf0NE64n_65Zs88SSdHJ8uhZinjoMjjJuoXZWugqlogxdqhl3namouz9gFTEL03_hACR46WOpkkhi8qLJDq-LsvRmJ8_r16tRWq4PNO5DMZnRDu71i3mzqrAVTdo8NgoJkFzqPM8AL7S5h6FwkFCTWM9qyWwdk1-mDiM7wyJpsgtdnrZvXeLQGGjatYv6cDoltXBUk7F88WgfbmNcfm-FHF-ZwXah07" alt="Tea &amp; Filter Kaapi" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"><div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none"></div><div class="relative z-10 p-1.5 flex flex-col items-center justify-end w-full backdrop-blur-[2px] bg-black/20"><span class="cat-title text-[11px] font-heading font-black uppercase text-amber-100 tracking-wider leading-tight drop-shadow-md">TEA</span><span class="text-[9px] font-mono font-bold leading-none px-1.5 py-0.5 rounded-full bg-dinerYellow text-charcoal border border-charcoal mt-1 shadow-xs">10 Items</span></div></button><button class="category-card sketch-border p-0 text-center flex flex-col justify-end group shadow-xs active:scale-95 transition-all relative overflow-hidden rounded-lg min-h-[175px] border-amber-950/70" onclick="flipToCategory(&#39;coffee&#39;)" type="button"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCY1SHS0RWfxIIyPL6KmMwuS3yCKslgquoJDgIW79GLY62KAClgkuateTerVbpMcIrDELYahKXmcLwmujnfQ-ZUy3g09nZpI2pSlRdzBkuhAl-QUi9TzRRgGF4QHUQeBi5YWRCSyDZjivXF10DZpvvkHTDsledfDAeV44NZl7vbhU7h4mBEmk7uylJwBKYjbWk4lSBI9srYFXBWwWEFRPYAZwDSrwaw3FU95CWXgu8" alt="Degree Coffee" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"><div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none"></div><div class="relative z-10 p-1.5 flex flex-col items-center justify-end w-full backdrop-blur-[2px] bg-black/20"><span class="cat-title text-[11px] font-heading font-black uppercase text-amber-100 tracking-wider leading-tight drop-shadow-md">COFFEE</span><span class="text-[9px] font-mono font-bold leading-none px-1.5 py-0.5 rounded-full bg-dinerYellow text-charcoal border border-charcoal mt-1 shadow-xs">10 Items</span></div></button><button class="category-card sketch-border p-0 text-center flex flex-col justify-end group shadow-xs active:scale-95 transition-all relative overflow-hidden rounded-lg min-h-[175px] border-amber-950/70" onclick="flipToCategory(&#39;juices&#39;)" type="button"><img src="https://lh3.googleusercontent.com/aida/ALJJyrD67TL7W1k6MuhHNreNciGZZeNtYaD2eN0iJMAcy6yzvrWKAcxAddl8v8m0iyjuw8WdktXHp65UNq08iExVfc-Rh_Spf8aQ04jy51bmlYXPeS3Td_PAQblhLD8zAo5X-g8lQTbdwEVkqRKc-i1mBv6BNLPhYwF-_o67SagiSAnCm8v1iEIKJFYojBVBPorksGrIb_XIV21OF_20ZPrvE8Wr86OK4q9JurI_LY-Lax9L" alt="Fresh Juices" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"><div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none"></div><div class="relative z-10 p-1.5 flex flex-col items-center justify-end w-full backdrop-blur-[2px] bg-black/20"><span class="cat-title text-[11px] font-heading font-black uppercase text-amber-100 tracking-wider leading-tight drop-shadow-md">JUICES</span><span class="text-[9px] font-mono font-bold leading-none px-1.5 py-0.5 rounded-full bg-dinerYellow text-charcoal border border-charcoal mt-1 shadow-xs">9 Items</span></div></button><button class="category-card sketch-border p-0 text-center flex flex-col justify-end group shadow-xs active:scale-95 transition-all relative overflow-hidden rounded-lg min-h-[175px] border-amber-950/70" onclick="flipToCategory(&#39;snacks&#39;)" type="button"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCdklG7SboBOZrX2gV_azOoOhXpa5nNHGss7g4Kd-UsgYIx8liuQW_bDuxJKrBzxUSg5FgdKC7sb-Ww47hB5gYGiX47W81iCUzRZWbWYqQettNttJ8p1aNRTkqdaM9t70S6Iy0Oygy6AVcdSalDCrwiGb8rTYcYa_j0Ki_gep3g0EO38n52T5ujb9TF_yb7pP_AV4e6usms6LmzTOe3_GF5zBLFNev-asPLYiVg-o_V" alt="Snacks Selection" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"><div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none"></div><div class="relative z-10 p-1.5 flex flex-col items-center justify-end w-full backdrop-blur-[2px] bg-black/20"><span class="cat-title text-[11px] font-heading font-black uppercase text-amber-100 tracking-wider leading-tight drop-shadow-md">SNACKS</span><span class="text-[9px] font-mono font-bold leading-none px-1.5 py-0.5 rounded-full bg-dinerYellow text-charcoal border border-charcoal mt-1 shadow-xs">7 Items</span></div></button><button class="category-card sketch-border p-0 text-center flex flex-col justify-end group shadow-xs active:scale-95 transition-all relative overflow-hidden rounded-lg min-h-[175px] border-amber-950/70" onclick="flipToCategory(&#39;mojitos&#39;)" type="button"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAFPM88o2KErGUnzK-qc85j1r3kyYsF7BviGv2xaGqmMaefRRgbGL97zfsmkcjrvfHGQOCflrZlgn4AmHSNUWHh2nSnoyPdd9UhEum_9EKKIk3Zsj_wo9Ymn2pYGJ1GB5pXk_jb9RX5aeG6ha16OkVWh5eMIOAxY8NDABGjM11RIbCTER9ZJjH9GjnKq_bcJLk7sZCHNCAvagIuzebpkGWyU0aItG-_WP8Ac5oFeCOV" alt="Mojitos Selection" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"><div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none"></div><div class="relative z-10 p-1.5 flex flex-col items-center justify-end w-full backdrop-blur-[2px] bg-black/20"><span class="cat-title text-[11px] font-heading font-black uppercase text-amber-100 tracking-wider leading-tight drop-shadow-md">MOJITOS</span><span class="text-[9px] font-mono font-bold leading-none px-1.5 py-0.5 rounded-full bg-dinerYellow text-charcoal border border-charcoal mt-1 shadow-xs">5 Items</span></div></button><button class="category-card sketch-border p-0 text-center flex flex-col justify-end group shadow-xs active:scale-95 transition-all relative overflow-hidden rounded-lg min-h-[175px] border-amber-950/70" onclick="flipToCategory(&#39;shakes&#39;)" type="button"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCKTo_4zk3njGcPRkNidKZYPsZgSaTdPmvzq5tmk8kUDHXpxgRfE3Kuz7a0PG3YnvPKU7EL_2jQx8LsEFG4qrxhNqHVPAbcIjiO530GMIx4f6_-JqRIyTqqmf4DWrsutUDZDpyJ1viHmBMUAiLo_20wYpUJY12st3IOihPiLejqjZcyl2cw_cFmS4DRSRgwcRfxca81jYrxQUG1sAr4pPR5KpQDJIrHRcEiwwZuk-40" alt="Shakes Selection" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"><div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none"></div><div class="relative z-10 p-1.5 flex flex-col items-center justify-end w-full backdrop-blur-[2px] bg-black/20"><span class="cat-title text-[11px] font-heading font-black uppercase text-amber-100 tracking-wider leading-tight drop-shadow-md">SHAKES</span><span class="text-[9px] font-mono font-bold leading-none px-1.5 py-0.5 rounded-full bg-dinerYellow text-charcoal border border-charcoal mt-1 shadow-xs">5 Items</span></div></button><button class="category-card sketch-border p-0 text-center flex flex-col justify-end group shadow-xs active:scale-95 transition-all relative overflow-hidden rounded-lg min-h-[175px] border-amber-950/70" onclick="flipToCategory(&#39;momos&#39;)" type="button"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCNF49smBWzZ_l343FwAX1eXpJapwoG7G3NYuHKuwRUSEy0SWpZYO8c30kDMWQBusxjKLTofyC5IFZdnmOvlXtWD6Wg8KA6ZJbsMfgFzGyG58fucrYQDo_oW-J-nzQVvLCjBJufGlN9F2YIfU0vQMt51nc1tzCI20n9CFAE_CMpSDsP82HqSyT7bUac_6vy8vVZ3uIXkNVDnjoQewafsgT5nJgMc1fZ3ydROB2oY2pH" alt="Momos Selection" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"><div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none"></div><div class="relative z-10 p-1.5 flex flex-col items-center justify-end w-full backdrop-blur-[2px] bg-black/20"><span class="cat-title text-[11px] font-heading font-black uppercase text-amber-100 tracking-wider leading-tight drop-shadow-md">MOMOS</span><span class="text-[9px] font-mono font-bold leading-none px-1.5 py-0.5 rounded-full bg-dinerYellow text-charcoal border border-charcoal mt-1 shadow-xs">5 Items</span></div></button><button class="category-card sketch-border p-0 text-center flex flex-col justify-end group shadow-xs active:scale-95 transition-all relative overflow-hidden rounded-lg min-h-[175px] border-amber-950/70" onclick="flipToCategory(&#39;burgers&#39;)" type="button"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBO2GPtBb1LGqY7EFTYhusNeBy1iCpiDHtyDsOctMRZVPbj7YfCX_pLLcqj6e2H-mXhVzdj2BSBIPhjbzxPZ6HLS9Gn--7OgUjXLkaqt4WlwuOKmevtC0zMwS7wWo-ESA0ww5c-NukPJ0k9E7mcl4tBJkt5GM6Rur-LKCWlQGbNQuRfhHfg99rvrFvfCgJPPKvRnVrRUYwkIGHtgz465aOi8cCwrlm891W6Ko72E_sE" alt="Burgers Selection" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"><div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none"></div><div class="relative z-10 p-1.5 flex flex-col items-center justify-end w-full backdrop-blur-[2px] bg-black/20"><span class="cat-title text-[11px] font-heading font-black uppercase text-amber-100 tracking-wider leading-tight drop-shadow-md">BURGERS</span><span class="text-[9px] font-mono font-bold leading-none px-1.5 py-0.5 rounded-full bg-dinerYellow text-charcoal border border-charcoal mt-1 shadow-xs">5 Items</span></div></button></div>
+<!-- Bottom Tactile Interactive Footer Banner inside Front Card -->
+
+</div>
+<!-- BACK FACE: EXPANDED REVEALED MENU VIEW (Crystal clear, un-mirrored forward-facing typography) -->
+<div class="flip-face flip-back sketch-border parchment-sheet p-3 shadow-card-sketch flex flex-col justify-between overflow-hidden" data-purpose="revealed-catalog-container" style="background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(20px) saturate(180%); border: 1.5px solid rgba(255, 255, 255, 0.7); box-shadow: rgba(0, 0, 0, 0.12) 0px 10px 30px, rgba(255, 255, 255, 0.8) 0px 1px 2px inset, rgb(26, 24, 22) 0px 8px 0px;">
+<!-- Top Navigation Bar: Flip Back Button & Category Switcher Header -->
+<div class="border-b-2 border-charcoal pb-2 flex items-center justify-between gap-2 shrink-0">
+<button class="sketch-pill bg-stone-900 text-dinerYellow hover:bg-stone-800 text-[11px] font-heading font-bold px-3 py-1 flex items-center gap-1.5 active:scale-95 transition-all shadow-xs" onclick="flipBackToGrid()" type="button">
+<span>⟵</span>
+<span class="tracking-wide uppercase">Back to All Tiles</span>
+</button>
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] bg-dinerYellow text-dinerBlue font-extrabold px-1.5 py-0.5 rounded border border-charcoal">
+              3D MENU VIEW
+            </span>
+<span class="text-[11px] font-mono font-bold text-stone-600">CH-77</span>
+</div>
+</div>
+<!-- Dynamic Menu Content (Scrolls Internally Without Moving Page) -->
+<div class="flex-1 flex flex-col min-h-0 pt-2 page-turn-animation" id="pageAnimationWrapper">
+<!-- Featured Category Header Card -->
+<div class="bg-amber-100/90 border border-amber-300 rounded-lg p-2 mb-2 flex items-center gap-2 shrink-0 shadow-xs" id="categoryFeatureCard" style="background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.6); box-shadow: rgba(0, 0, 0, 0.05) 0px 4px 14px;">
+<div class="w-9 h-9 bg-white rounded-lg border border-amber-300 flex items-center justify-center shrink-0 shadow-xs" id="categoryFeatureIcon"><svg class="w-6 h-6" viewBox="0 0 64 64" fill="none"><path d="M38 4L34 22" stroke="#EF4444" stroke-width="2.8" stroke-linecap="round"></path><path d="M20 20L25 54C25.5 56.5 27.5 58 30 58H34C36.5 58 38.5 56.5 39 54L44 20H20Z" fill="#F97316" stroke="#1A1816" stroke-width="2.2"></path><circle cx="44" cy="18" r="7" fill="#FACC15" stroke="#1A1816" stroke-width="1.8"></circle><circle cx="44" cy="18" r="5" fill="#FEF08A"></circle></svg></div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h3 class="font-heading font-extrabold text-xs uppercase text-charcoal tracking-wide truncate" id="categoryFeatureTitle">Cold-Pressed &amp; Citrus Coolers</h3>
+<span class="text-[9px] font-mono font-bold text-amber-900 bg-amber-200 px-1 py-0.5 rounded shrink-0 ml-1">
+                CH-77 FRESH
+              </span>
+</div>
+<p class="text-[10px] text-stone-600 truncate mt-0.5 leading-tight" id="categoryFeatureDesc">100% natural seasonal fruits extracted fresh upon ordering with zero artificial preservatives.</p>
+</div>
+</div>
+<!-- Catalog Items Subheader -->
+<div class="flex items-center justify-between border-b border-stone-300/80 pb-1 mb-1.5 shrink-0">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-600 inline-block"></span>
+<span class="text-xs font-extrabold uppercase font-heading text-charcoal tracking-wide" id="catalogSheetTitle">3. FRESH JUICES &amp; COOLERS CATALOG</span>
+</div>
+<span class="text-[10px] font-mono text-stone-500 font-bold" id="catalogItemsCount">9 ITEMS AVAILABLE</span>
+</div>
+<!-- Internal Scrollable Items List Container -->
+<div class="flex-1 overflow-y-auto pr-1 catalog-scroll-area space-y-1 text-xs font-semibold" id="catalogItemsContainer"><div class="menu-item-row flex items-center justify-between py-1.5 px-2 rounded border border-transparent hover:border-amber-300 transition-all ">
+          <div class="flex items-center space-x-2">
+            <span class="w-5 text-stone-400 font-mono text-[11px] font-bold text-right">1-</span>
+            <span class="text-charcoal">Fresh Lime</span>
+            <span class="text-[9px] text-emerald-700 bg-emerald-100 border border-emerald-400 rounded px-1 leading-none font-bold">VEG</span>
+          </div>
+          <span class="gold-badge text-xs font-mono font-bold px-2 py-0.5 rounded-full">₹30</span>
+        </div><div class="menu-item-row flex items-center justify-between py-1.5 px-2 rounded border border-transparent hover:border-amber-300 transition-all ">
+          <div class="flex items-center space-x-2">
+            <span class="w-5 text-stone-400 font-mono text-[11px] font-bold text-right">2-</span>
+            <span class="text-charcoal">Watermelon</span>
+            <span class="text-[9px] text-emerald-700 bg-emerald-100 border border-emerald-400 rounded px-1 leading-none font-bold">VEG</span>
+          </div>
+          <span class="gold-badge text-xs font-mono font-bold px-2 py-0.5 rounded-full">₹40</span>
+        </div><div class="menu-item-row flex items-center justify-between py-1.5 px-2 rounded border border-transparent hover:border-amber-300 transition-all ">
+          <div class="flex items-center space-x-2">
+            <span class="w-5 text-stone-400 font-mono text-[11px] font-bold text-right">3-</span>
+            <span class="text-charcoal">Mosambi</span>
+            <span class="text-[9px] text-emerald-700 bg-emerald-100 border border-emerald-400 rounded px-1 leading-none font-bold">VEG</span>
+          </div>
+          <span class="gold-badge text-xs font-mono font-bold px-2 py-0.5 rounded-full">₹60</span>
+        </div><div class="menu-item-row flex items-center justify-between py-1.5 px-2 rounded border border-transparent hover:border-amber-300 transition-all ">
+          <div class="flex items-center space-x-2">
+            <span class="w-5 text-stone-400 font-mono text-[11px] font-bold text-right">4-</span>
+            <span class="text-charcoal">Pineapple</span>
+            <span class="text-[9px] text-emerald-700 bg-emerald-100 border border-emerald-400 rounded px-1 leading-none font-bold">VEG</span>
+          </div>
+          <span class="gold-badge text-xs font-mono font-bold px-2 py-0.5 rounded-full">₹70</span>
+        </div><div class="menu-item-row flex items-center justify-between py-1.5 px-2 rounded border border-transparent hover:border-amber-300 transition-all ">
+          <div class="flex items-center space-x-2">
+            <span class="w-5 text-stone-400 font-mono text-[11px] font-bold text-right">5-</span>
+            <span class="text-charcoal">Muskmelon</span>
+            <span class="text-[9px] text-emerald-700 bg-emerald-100 border border-emerald-400 rounded px-1 leading-none font-bold">VEG</span>
+          </div>
+          <span class="gold-badge text-xs font-mono font-bold px-2 py-0.5 rounded-full">₹60</span>
+        </div><div class="menu-item-row flex items-center justify-between py-1.5 px-2 rounded border border-transparent hover:border-amber-300 transition-all ">
+          <div class="flex items-center space-x-2">
+            <span class="w-5 text-stone-400 font-mono text-[11px] font-bold text-right">6-</span>
+            <span class="text-charcoal">Orange</span>
+            <span class="text-[9px] text-emerald-700 bg-emerald-100 border border-emerald-400 rounded px-1 leading-none font-bold">VEG</span>
+          </div>
+          <span class="gold-badge text-xs font-mono font-bold px-2 py-0.5 rounded-full">₹70</span>
+        </div><div class="menu-item-row flex items-center justify-between py-1.5 px-2 rounded border border-transparent hover:border-amber-300 transition-all ">
+          <div class="flex items-center space-x-2">
+            <span class="w-5 text-stone-400 font-mono text-[11px] font-bold text-right">7-</span>
+            <span class="text-charcoal">Apple</span>
+            <span class="text-[9px] text-emerald-700 bg-emerald-100 border border-emerald-400 rounded px-1 leading-none font-bold">VEG</span>
+          </div>
+          <span class="gold-badge text-xs font-mono font-bold px-2 py-0.5 rounded-full">₹80</span>
+        </div><div class="menu-item-row flex items-center justify-between py-1.5 px-2 rounded border border-transparent hover:border-amber-300 transition-all ">
+          <div class="flex items-center space-x-2">
+            <span class="w-5 text-stone-400 font-mono text-[11px] font-bold text-right">8-</span>
+            <span class="text-charcoal">Pomegranate</span>
+            <span class="text-[9px] text-emerald-700 bg-emerald-100 border border-emerald-400 rounded px-1 leading-none font-bold">VEG</span>
+          </div>
+          <span class="gold-badge text-xs font-mono font-bold px-2 py-0.5 rounded-full">₹70</span>
+        </div><div class="menu-item-row flex items-center justify-between py-1.5 px-2 rounded border border-transparent hover:border-amber-300 transition-all bg-amber-100/70 font-bold border-amber-200">
+          <div class="flex items-center space-x-2">
+            <span class="w-5 text-stone-400 font-mono text-[11px] font-bold text-right">9-</span>
+            <span class="text-charcoal text-dinerBlue font-bold">ABC Juice</span>
+            <span class="text-[9px] text-emerald-700 bg-emerald-100 border border-emerald-400 rounded px-1 leading-none font-bold">VEG</span>
+          </div>
+          <span class="gold-badge text-xs font-mono font-bold px-2 py-0.5 rounded-full">₹90</span>
+        </div></div>
+<!-- Bottom Quality & Hygiene Note -->
+<div class="mt-2 pt-1.5 border-t border-stone-300/60 flex items-center justify-between text-[10px] text-stone-500 font-mono shrink-0">
+<span>Freshly prepared upon order</span>
+<span class="text-dinerBlue font-bold">100% Quality Guaranteed</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- 5. FOOTER (Call Counter, Hours, Omni-friendly badge) -->
+<footer class="bg-leatherDark border-t-2 border-charcoal px-3.5 py-2.5 text-white mt-auto shrink-0" data-purpose="diner-footer">
+<div class="flex items-center justify-between mb-1.5">
+<div>
+<p class="font-heading text-xs text-dinerYellow tracking-wide font-bold">A &amp; V&#39;s Chennai 600077</p>
+<p class="text-[10px] text-stone-400">Cafe &amp; Diner • 6:30 AM to 11:30 PM Daily</p>
+</div>
+<a class="sketch-border bg-dinerYellow text-dinerBlue font-black text-xs px-3 py-1.5 flex items-center gap-1 shadow-button-sketch hover:bg-yellow-300 active:translate-y-0.5 active:shadow-none transition-all" href="tel:600077">
+<span>📞</span>
+<span class="tracking-tight uppercase">Call Counter</span>
+</a>
+</div>
+<div class="text-[9px] text-stone-400 border-t border-stone-800 pt-1.5 flex items-center justify-between">
+<span>Foodies Welcome Here !!!</span>
+<span class="text-amber-400 font-mono font-bold">A&amp;V • CH-77</span>
+</div>
+</footer>
+</div>
+<!-- END: MainContainer -->
+<!-- Interactive 3D Flip & Catalog Controller -->
+<script data-purpose="menu-catalog-controller">
+    let currentCategory = 'tea';
+
+    const categoryIcons = {
+      tea: `<svg class="w-6 h-6" viewBox="0 0 64 64" fill="none"><path d="M26 12C26 8 28 6 26 2" stroke="#D97706" stroke-width="2" stroke-linecap="round"/><path d="M38 12C38 8 40 6 38 2" stroke="#D97706" stroke-width="2" stroke-linecap="round"/><path d="M20 18H44L40 50C39.6 53 37 55 34 55H30C27 55 24.4 53 24 50L20 18Z" fill="#FDE68A" stroke="#1A1816" stroke-width="2.2"/><path d="M22 25H42L39.5 48C39.2 50.5 37.2 52 34.5 52H29.5C26.8 52 24.8 50.5 24.5 48L22 25Z" fill="#C25E00"/><ellipse cx="32" cy="18" rx="12" ry="2.5" fill="#FEF3C7" stroke="#1A1816" stroke-width="2"/></svg>`,
+      coffee: `<svg class="w-6 h-6" viewBox="0 0 64 64" fill="none"><path d="M32 10C31 7 34 5 33 2" stroke="#B45309" stroke-width="2" stroke-linecap="round"/><path d="M14 42C14 42 18 56 32 56C46 56 50 42 50 42H14Z" fill="#F59E0B" stroke="#1A1816" stroke-width="2.2"/><ellipse cx="32" cy="42" rx="18" ry="3.5" fill="#FBBF24" stroke="#1A1816" stroke-width="2.2"/><path d="M23 20H41L38 44H26L23 20Z" fill="#F59E0B" stroke="#1A1816" stroke-width="2.2"/><ellipse cx="32" cy="20" rx="9" ry="3" fill="#FDE68A" stroke="#1A1816" stroke-width="1.8"/></svg>`,
+      juices: `<svg class="w-6 h-6" viewBox="0 0 64 64" fill="none"><path d="M38 4L34 22" stroke="#EF4444" stroke-width="2.8" stroke-linecap="round"/><path d="M20 20L25 54C25.5 56.5 27.5 58 30 58H34C36.5 58 38.5 56.5 39 54L44 20H20Z" fill="#F97316" stroke="#1A1816" stroke-width="2.2"/><circle cx="44" cy="18" r="7" fill="#FACC15" stroke="#1A1816" stroke-width="1.8"/><circle cx="44" cy="18" r="5" fill="#FEF08A"/></svg>`,
+      snacks: `<svg class="w-6 h-6" viewBox="0 0 64 64" fill="none"><path d="M32 10L14 48C13 50 14.5 53 17 53H47C49.5 53 51 50 50 48L32 10Z" fill="#F59E0B" stroke="#1A1816" stroke-width="2.2"/><path d="M32 12V48" stroke="#D97706" stroke-width="1.8"/><circle cx="32" cy="8" r="2.5" fill="#16A34A"/></svg>`,
+      mojitos: `<svg class="w-6 h-6" viewBox="0 0 64 64" fill="none"><path d="M22 16H42L39 54H25L22 16Z" fill="#67E8F9" stroke="#1A1816" stroke-width="2.2"/><circle cx="28" cy="28" r="4" fill="#22D3EE"/><path d="M36 8L34 20" stroke="#0284C7" stroke-width="2.5"/></svg>`,
+      shakes: `<svg class="w-6 h-6" viewBox="0 0 64 64" fill="none"><path d="M24 22H40L37 54H27L24 22Z" fill="#F472B6" stroke="#1A1816" stroke-width="2.2"/><path d="M22 22C22 16 32 12 32 12C32 12 42 16 42 22Z" fill="#FDF2F8" stroke="#1A1816" stroke-width="2"/><circle cx="32" cy="11" r="3" fill="#DC2626"/></svg>`,
+      momos: `<svg class="w-6 h-6" viewBox="0 0 64 64" fill="none"><path d="M16 38C16 26 24 20 32 20C40 20 48 26 48 38C48 46 40 48 32 48C24 48 16 46 16 38Z" fill="#FEF3C7" stroke="#1A1816" stroke-width="2.2"/><path d="M32 20V32" stroke="#D97706" stroke-width="1.8"/></svg>`,
+      burgers: `<svg class="w-6 h-6" viewBox="0 0 64 64" fill="none"><path d="M16 28C16 18 24 16 32 16C40 16 48 18 48 28H16Z" fill="#F59E0B" stroke="#1A1816" stroke-width="2.2"/><rect x="14" y="32" width="36" height="4" fill="#16A34A" rx="2"/><rect x="14" y="38" width="36" height="5" fill="#78350F" rx="2.5"/><path d="M16 46C16 51 24 52 32 52C40 52 48 51 48 46H16Z" fill="#F59E0B" stroke="#1A1816" stroke-width="2.2"/></svg>`
+    };
+
+    const catalogData = {
+      tea: {
+        title: "1. TEA MENU CATALOG",
+        name: "TEA SELECTION",
+        featureTitle: "Traditional Kadak & Herbal Chai",
+        featureDesc: "Fresh milk cutting chai, royal Irani chai and healthy herbal infusions prepared continuously.",
+        items: [
+          { num: "1", name: "Regular Tea", price: "₹12", veg: true },
+          { num: "2", name: "Irani Chai", price: "₹15", veg: true, highlight: true },
+          { num: "3", name: "Hibiscus Tea", price: "₹15", veg: true },
+          { num: "4", name: "Lemon Tea", price: "₹15", veg: true },
+          { num: "5", name: "Ginger Tea", price: "₹15", veg: true },
+          { num: "6", name: "Masala Tea", price: "₹20", veg: true },
+          { num: "7", name: "Karuppati Tea", price: "₹25", veg: true },
+          { num: "8", name: "Green Tea", price: "₹15", veg: true },
+          { num: "9", name: "Blue / Red Tea", price: "₹20", veg: true },
+          { num: "10", name: "Honey Tea", price: "₹20", veg: true }
+        ]
+      },
+      coffee: {
+        title: "2. COFFEE & HOT MALTS CATALOG",
+        name: "COFFEE SELECTION",
+        featureTitle: "Chennai Kumbakonam Degree Coffee",
+        featureDesc: "Rich, fragrant chicory blend poured with high-froth Davara Tumbler theatre and hot malt drinks.",
+        items: [
+          { num: "1", name: "Regular Coffee", price: "₹15", veg: true },
+          { num: "2", name: "Black Coffee", price: "₹15", veg: true },
+          { num: "3", name: "Filter Kaapi", price: "₹25", veg: true, highlight: true },
+          { num: "4", name: "Karuppatti Coffee", price: "₹25", veg: true },
+          { num: "5", name: "Jaggery Coffee", price: "₹20", veg: true },
+          { num: "6", name: "Sukku Coffee", price: "₹20", veg: true },
+          { num: "7", name: "Hot Chocolate", price: "₹25", veg: true },
+          { num: "8", name: "Ragi Malt", price: "₹20", veg: true },
+          { num: "9", name: "Boost", price: "₹20", veg: true },
+          { num: "10", name: "Horlicks", price: "₹20", veg: true }
+        ]
+      },
+      juices: {
+        title: "3. FRESH JUICES & COOLERS CATALOG",
+        name: "JUICES SELECTION",
+        featureTitle: "Cold-Pressed & Citrus Coolers",
+        featureDesc: "100% natural seasonal fruits extracted fresh upon ordering with zero artificial preservatives.",
+        items: [
+          { num: "1", name: "Fresh Lime", price: "₹30", veg: true },
+          { num: "2", name: "Watermelon", price: "₹40", veg: true },
+          { num: "3", name: "Mosambi", price: "₹60", veg: true },
+          { num: "4", name: "Pineapple", price: "₹70", veg: true },
+          { num: "5", name: "Muskmelon", price: "₹60", veg: true },
+          { num: "6", name: "Orange", price: "₹70", veg: true },
+          { num: "7", name: "Apple", price: "₹80", veg: true },
+          { num: "8", name: "Pomegranate", price: "₹70", veg: true },
+          { num: "9", name: "ABC Juice", price: "₹90", veg: true, highlight: true }
+        ]
+      },
+      snacks: {
+        title: "4. SNACKS & QUICK BITES CATALOG",
+        name: "SNACKS & BITES",
+        featureTitle: "Hot Savories & Grill Delights",
+        featureDesc: "Crisp golden samosas, warm buttery buns, and toasted diner special sandwiches.",
+        items: [
+          { num: "1", name: "Veg Samosa", price: "₹15", veg: true },
+          { num: "2", name: "Veg Puff", price: "₹20", veg: true },
+          { num: "3", name: "Egg Puff", price: "₹25", veg: false },
+          { num: "4", name: "Bun Maska", price: "₹35", veg: true },
+          { num: "5", name: "Chilli Cheese Toast", price: "₹80", veg: true, highlight: true },
+          { num: "6", name: "Bread Omelette", price: "₹50", veg: false },
+          { num: "7", name: "French Fries", price: "₹70", veg: true }
+        ]
+      },
+      mojitos: {
+        title: "5. SPARKLING MOJITOS CATALOG",
+        name: "MOJITOS SELECTION",
+        featureTitle: "Chilled Crushed Ice Sparklers",
+        featureDesc: "Fizzy club sodas muddled with fresh garden mint, zesty lime wedges & premium fruit concentrates.",
+        items: [
+          { num: "1", name: "Fresh Lime Mint", price: "₹99", veg: true },
+          { num: "2", name: "Blue Curacao", price: "₹99", veg: true, highlight: true },
+          { num: "3", name: "Green Apple", price: "₹99", veg: true },
+          { num: "4", name: "Strawberry", price: "₹99", veg: true },
+          { num: "5", name: "Virgin Mojito", price: "₹99", veg: true }
+        ]
+      },
+      shakes: {
+        title: "6. THICK SHAKES & MALTS CATALOG",
+        name: "SHAKES SELECTION",
+        featureTitle: "Creamy Thick Shakes & Blends",
+        featureDesc: "Hand-blended rich dairy milkshakes made with real ice cream and decadent chocolate sauces.",
+        items: [
+          { num: "1", name: "Chocolate Shake", price: "₹90", veg: true },
+          { num: "2", name: "Mango Shake", price: "₹85", veg: true },
+          { num: "3", name: "Oreo Shake", price: "₹90", veg: true, highlight: true },
+          { num: "4", name: "Cold Coffee", price: "₹90", veg: true },
+          { num: "5", name: "Royal Badam Pista", price: "₹110", veg: true }
+        ]
+      },
+      momos: {
+        title: "7. MOMOS & SIDES CATALOG",
+        name: "MOMOS SPECIAL",
+        featureTitle: "Fresh Himalayan Momos",
+        featureDesc: "Silky thin-skin dumplings served piping hot with fiery red chilli chutney and creamy dip.",
+        items: [
+          { num: "1", name: "Steamed Veg Momos", price: "₹80", veg: true },
+          { num: "2", name: "Fried Veg Momos", price: "₹90", veg: true },
+          { num: "3", name: "Paneer Momos", price: "₹95", veg: true },
+          { num: "4", name: "Chicken Momos", price: "₹95", veg: false, highlight: true },
+          { num: "5", name: "Kurkure Momos", price: "₹110", veg: true }
+        ]
+      },
+      burgers: {
+        title: "8. BURGERS & TOASTIES CATALOG",
+        name: "BURGERS SPECIAL",
+        featureTitle: "Loaded Burgers & Hot Grill",
+        featureDesc: "Toasted sesame brioche buns layered with crispy patties, cheddar slice & diner secret dressing.",
+        items: [
+          { num: "1", name: "Veg Burger", price: "₹99", veg: true },
+          { num: "2", name: "Aloo Tikki Burger", price: "₹99", veg: true },
+          { num: "3", name: "Paneer Burger", price: "₹120", veg: true, highlight: true },
+          { num: "4", name: "Chicken Burger", price: "₹110", veg: false },
+          { num: "5", name: "Kurkure Veg Burger", price: "₹120", veg: true }
+        ]
+      }
+    };
+
+    function populateItems(catKey) {
+      const data = catalogData[catKey] || catalogData.tea;
+      document.getElementById('catalogSheetTitle').textContent = data.title;
+      document.getElementById('categoryFeatureTitle').textContent = data.featureTitle;
+      document.getElementById('categoryFeatureDesc').textContent = data.featureDesc;
+      document.getElementById('categoryFeatureIcon').innerHTML = categoryIcons[catKey] || categoryIcons.tea;
+      document.getElementById('catalogItemsCount').textContent = `${data.items.length} ITEMS AVAILABLE`;
+
+      const container = document.getElementById('catalogItemsContainer');
+      container.innerHTML = '';
+
+      data.items.forEach(item => {
+        const row = document.createElement('div');
+        row.className = `menu-item-row flex items-center justify-between py-1.5 px-2 rounded border border-transparent hover:border-amber-300 transition-all ${item.highlight ? 'bg-amber-100/70 font-bold border-amber-200' : ''}`;
+        
+        row.innerHTML = `
+          <div class="flex items-center space-x-2">
+            <span class="w-5 text-stone-400 font-mono text-[11px] font-bold text-right">${item.num}-</span>
+            <span class="text-charcoal ${item.highlight ? 'text-dinerBlue font-bold' : ''}">${item.name}</span>
+            ${item.veg ? '<span class="text-[9px] text-emerald-700 bg-emerald-100 border border-emerald-400 rounded px-1 leading-none font-bold">VEG</span>' : '<span class="text-[9px] text-red-700 bg-red-100 border border-red-400 rounded px-1 leading-none font-bold">NON-VEG</span>'}
+          </div>
+          <span class="gold-badge text-xs font-mono font-bold px-2 py-0.5 rounded-full">${item.price}</span>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function setActivePill(catKey) {
+      document.querySelectorAll('.category-pill-btn').forEach(btn => btn.classList.remove('is-active'));
+      const activePill = document.getElementById(`pill-${catKey}`);
+      if (activePill) {
+        activePill.classList.add('is-active');
+        activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    // In-place 3D Flip from Category Grid into Menu Catalog View
+    function flipToCategory(catKey) {
+      currentCategory = catKey;
+      populateItems(catKey);
+      setActivePill(catKey);
+
+      const deck = document.getElementById('flipDeck');
+      deck.classList.remove('flip-sway');
+      deck.classList.add('is-flipped');
+    }
+
+    // In-place 3D Flip back to all categories grid
+    function flipBackToGrid() {
+      const deck = document.getElementById('flipDeck');
+      deck.classList.remove('flip-sway');
+      deck.classList.remove('is-flipped');
+      document.querySelectorAll('.category-pill-btn').forEach(btn => btn.classList.remove('is-active'));
+    }
+
+    // Smooth Flip interaction when tapping ANY item in the Quick Category Switcher
+    function handlePillClick(catKey) {
+      const deck = document.getElementById('flipDeck');
+      const isCurrentlyFlipped = deck.classList.contains('is-flipped');
+
+      if (!isCurrentlyFlipped) {
+        // If on front face, smoothly 3D flip directly to the back face showing this category
+        flipToCategory(catKey);
+      } else {
+        // Already on back face: trigger a tactile 3D card sway/flip transition
+        if (currentCategory === catKey) return;
+        currentCategory = catKey;
+        setActivePill(catKey);
+
+        deck.classList.remove('flip-sway');
+        void deck.offsetWidth; // Force reflow
+        deck.classList.add('flip-sway');
+
+        const wrapper = document.getElementById('pageAnimationWrapper');
+        wrapper.classList.remove('page-turn-animation');
+        void wrapper.offsetWidth;
+        populateItems(catKey);
+        wrapper.classList.add('page-turn-animation');
+      }
+    }
+
+    // Initial load setup: Card starts on front (all tiles visible) and tea is prepared in back
+    populateItems('tea');
+</script>
+
+
+
+
+
+
+
+
+</body></html>

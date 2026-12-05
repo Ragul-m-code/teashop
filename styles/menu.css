@@ -1,0 +1,110 @@
+@tailwind base;
+
+/* Look and flip taken from docs/design-reference/stitch-photo-tiles.html.
+   Utilities come last, as in that file, so classes like `border` win over .sketch-pill. */
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, .font-heading {
+  font-family: Oswald, sans-serif;
+  letter-spacing: 0.03em;
+}
+.hide-scrollbar { scrollbar-width: none; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Charcoal outlines echo the hand-painted shop sign. The hard shadow marks things you can press. */
+.sketch-border {
+  border: 2px solid #1A1816;
+  border-radius: 12px;
+}
+.sketch-pill {
+  border: 2px solid #1A1816;
+  border-radius: 9999px;
+  box-shadow: 0 3px 0 #1A1816;
+}
+.offer {
+  border: 2px solid #1A1816;
+  border-radius: 16px;
+  box-shadow: 0 4px 0 #1A1816;
+}
+
+/* Grows the touch area to 44px while the button keeps its drawn size. */
+.tap-44 { position: relative; }
+.tap-44::after {
+  content: '';
+  position: absolute;
+  inset: -6px -2px;
+}
+
+/* 3D flip card */
+.perspective-stage {
+  perspective: 1400px;
+  height: max(500px, calc(100vh - 385px));
+  height: max(500px, calc(100svh - 385px));
+  max-height: 640px;
+  position: relative;
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.65s cubic-bezier(0.34, 1.25, 0.64, 1);
+  transform-style: preserve-3d;
+}
+.flip-card-inner.is-flipped { transform: rotateY(180deg); }
+.flip-face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background: #FDF9F1;
+  border: 2px solid #1A1816;
+  border-radius: 12px;
+  box-shadow: 0 6px 0 #1A1816;
+}
+.flip-back { transform: rotateY(180deg); }
+
+/* The face turned away is hidden once the flip ends, for browsers that still draw it. */
+.flip-front, .flip-card-inner.is-flipped .flip-back { visibility: visible; transition: visibility 0s; }
+.flip-back, .flip-card-inner.is-flipped .flip-front { visibility: hidden; transition: visibility 0s 0.65s; }
+
+/* Switching category while the list is open rocks the card instead of flipping it. */
+@keyframes flipSway {
+  0% { transform: rotateY(180deg) scale(1); }
+  40% { transform: rotateY(230deg) scale(0.96); }
+  100% { transform: rotateY(180deg) scale(1); }
+}
+.flip-card-inner.flip-sway { animation: flipSway 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+
+@keyframes pageSwapFade {
+  from { opacity: 0.15; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-turn-animation { animation: pageSwapFade 0.25s cubic-bezier(0.2, 0.8, 0.4, 1); }
+
+.catalog-scroll-area { scrollbar-width: thin; scrollbar-color: #96700A #EFE7DA; }
+.menu-item-row:nth-child(even) { background-color: #FCF3DC; }
+
+.category-card { transition: transform 0.15s ease; }
+.category-card:active { transform: scale(0.96); }
+.category-pill-btn.is-active {
+  background-color: #0047BA;
+  color: #FFFFFF;
+}
+
+:focus-visible {
+  outline: 3px solid #0047BA;
+  outline-offset: 2px;
+}
+[hidden] { display: none !important; }
+footer :focus-visible { outline-color: #FFFFFF; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@tailwind utilities;
