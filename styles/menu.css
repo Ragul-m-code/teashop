@@ -65,9 +65,11 @@ h1, h2, h3, .font-heading {
 }
 .flip-back { transform: rotateY(180deg); }
 
-/* The face turned away is hidden once the flip ends, for browsers that still draw it. */
-.flip-front, .flip-card-inner.is-flipped .flip-back { visibility: visible; transition: visibility 0s; }
-.flip-back, .flip-card-inner.is-flipped .flip-front { visibility: hidden; transition: visibility 0s 0.65s; }
+/* Some phone browsers draw the turned-away face through the other one, photos and labels included.
+   So the faces swap at 0.107s, the moment this curve has the card edge-on and neither face can be seen. */
+.flip-front, .flip-card-inner.is-flipped .flip-back { visibility: visible; }
+.flip-back, .flip-card-inner.is-flipped .flip-front { visibility: hidden; }
+.flip-face { transition: visibility 0s 0.107s; }
 
 /* Switching category while the list is open rocks the card instead of flipping it. */
 @keyframes flipSway {
