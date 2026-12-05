@@ -1,3 +1,4 @@
+import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,7 +12,7 @@ if (process.env.VERCEL && !ON_TURSO) {
 if (!ON_TURSO) fs.mkdirSync(path.dirname(fileURLToPath(DB_URL)), { recursive: true });
 
 const store = openStore(DB_URL, DB_TOKEN);
-const { app, auth } = createApp(store);
+const { app, auth } = createApp(store, express());
 
 // Vercel runs the exported app itself. On a computer it is started here.
 if (!process.env.VERCEL) {

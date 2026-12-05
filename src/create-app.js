@@ -29,8 +29,8 @@ function wifiAddress() {
   return addresses.find((a) => a.startsWith('192.168.') && !a.startsWith('192.168.56.')) ?? addresses[0];
 }
 
-export function createApp(store) {
-  const app = express();
+// Vercel looks for the file that calls express(), so server.js makes the app and passes it in.
+export function createApp(store, app = express()) {
   const auth = createAuth(store);
   // Read through import.meta.url so Vercel packs these files with the server code.
   const menuTemplate = fs.readFileSync(new URL('../views/menu.html', import.meta.url), 'utf8');
