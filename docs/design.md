@@ -21,6 +21,7 @@ Agreed 3 December 2026.
 **Agreed changes to the Stitch design**
 - OPEN NOW follows the opening hours (India time) and becomes CLOSED outside them.
 - Tapping the red offer box flips the card to a list of only today's offers (up to 10). Requested 4 December 2026.
+- No banner above each category's items (title, description and icon). Removed at the owner's request, 6 December 2026.
 - The offer stands still and shows all its text, instead of sliding and bouncing.
 - Buttons have a touch area of at least 44px, text is at least 11px, and every text colour passes 4.5:1 contrast.
 - Plain card faces instead of glass and shimmer, which hazed the text. The flip and the sway between categories stay.

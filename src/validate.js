@@ -59,8 +59,9 @@ export function parseCategory(c) {
     name: text(c.name, 'Category name', 24),
     icon: c.icon,
     title: text(c.title, 'List heading', 60),
-    featureTitle: text(c.featureTitle, 'Banner title', 60),
-    featureDesc: text(c.featureDesc, 'Banner description', 200, { required: false }),
+    // The menu no longer shows the banner. These stay stored so older data still loads.
+    featureTitle: text(c.featureTitle ?? c.name, 'Banner title', 60),
+    featureDesc: text(c.featureDesc ?? '', 'Banner description', 200, { required: false }),
     visible: flag(c.visible, 'Show on menu'),
   };
 }

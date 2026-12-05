@@ -148,7 +148,6 @@ function offerRow(offer) {
 
 function showOffers() {
   const { offers } = settings;
-  $('feature').hidden = true;
   $('sheetTitle').textContent = settings.offerLabel;
   $('itemCount').textContent = `${offers.length} ${offers.length === 1 ? 'OFFER' : 'OFFERS'}`;
   $('items').replaceChildren(...offers.map(offerRow));
@@ -156,13 +155,9 @@ function showOffers() {
 }
 
 function showCategory(category) {
-  $('feature').hidden = false;
   const available = countAvailable(category);
   $('sheetTitle').textContent = `${categories.indexOf(category) + 1}. ${category.title}`;
   $('itemCount').textContent = `${available} ${available === 1 ? 'ITEM' : 'ITEMS'} AVAILABLE`;
-  $('featureTitle').textContent = category.featureTitle;
-  $('featureDesc').textContent = category.featureDesc;
-  $('featureIcon').replaceChildren(svg(ICONS[category.icon].small, 'w-8 h-8'));
   $('items').replaceChildren(
     ...(category.items.length
       ? category.items.map(itemRow)

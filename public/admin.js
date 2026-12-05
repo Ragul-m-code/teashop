@@ -403,10 +403,10 @@ function openCategoryDialog(category) {
   editingCategory = category;
   const form = $('categoryForm');
   form.querySelector('.form-error').textContent = '';
-  for (const name of ['title', 'featureTitle']) delete form.elements[name].dataset.typed;
+  delete form.elements.title.dataset.typed;
   $('categoryDialogTitle').textContent = category ? `Edit ${category.name}` : 'Add category';
   const { icon: iconName, ...rest } = category ?? {
-    name: '', icon: 'tea', title: '', featureTitle: '', featureDesc: '', visible: true,
+    name: '', icon: 'tea', title: '', visible: true,
   };
   fillForm(form, rest);
   form.elements.icon.value = iconName;
@@ -469,19 +469,16 @@ $('photoRemove').addEventListener('click', () => {
   showPhoto(null);
 });
 
-// New categories get their headings from the name until the owner types their own.
+// New categories get their heading from the name until the owner types their own.
 $('categoryForm').elements.name.addEventListener('input', (event) => {
   if (editingCategory) return;
-  const { title, featureTitle } = $('categoryForm').elements;
+  const { title } = $('categoryForm').elements;
   const name = event.target.value.trim();
   if (!title.dataset.typed) title.value = name && `${name.toUpperCase()} MENU CATALOG`;
-  if (!featureTitle.dataset.typed) featureTitle.value = name;
 });
-for (const name of ['title', 'featureTitle']) {
-  $('categoryForm').elements[name].addEventListener('input', (event) => {
-    event.target.dataset.typed = 'yes';
-  });
-}
+$('categoryForm').elements.title.addEventListener('input', (event) => {
+  event.target.dataset.typed = 'yes';
+});
 
 $('addCategory').addEventListener('click', () => openCategoryDialog(null));
 
@@ -490,8 +487,6 @@ onSubmit($('categoryForm'), async (f) => {
     name: f.name.value,
     icon: f.icon.value,
     title: f.title.value,
-    featureTitle: f.featureTitle.value,
-    featureDesc: f.featureDesc.value,
     visible: f.visible.checked,
   };
   const saved = editingCategory ? await api('PUT', `/categories/${editingCategory.id}`, body) : await api('POST', '/categories', body);
